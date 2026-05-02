@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Berhasil - Kost Digital</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            theme: { 
+                extend: { 
+                    colors: { 
+                        aksen: '#E91E63',
+                        softPink: '#FCE4EC',
+                        darkBerry: '#880E4F'
+                    }
+                } 
+            } 
+        }
+    </script>
+    <style>
+        body { background: #ffffff; overflow-x: hidden; }
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #fdfcfd 0%, #f8bbd0 100%);
+        }
+        .blob {
+            position: absolute;
+            width: 500px; height: 500px;
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.2) 0%, rgba(248, 187, 208, 0.2) 100%);
+            filter: blur(80px);
+            border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%;
+            animation: transform 15s ease-in-out infinite alternate;
+        }
+        @keyframes transform {
+            0% { border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%; transform: translate(0, 0) scale(1); }
+            100% { border-radius: 70% 30% 40% 60% / 60% 50% 40% 40%; transform: translate(10%, 10%) scale(1.1); }
+        }
+        .stack-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.05);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div class="liquid-bg">
+        <div class="blob top-[-100px] left-[-100px]"></div>
+        <div class="blob bottom-[-100px] right-[-100px]" style="animation-delay: -5s;"></div>
+    </div>
+
+    <div class="min-h-screen flex flex-col items-center justify-center p-6">
+        
+        <div class="w-full max-w-5xl space-y-6">
+            
+            <div class="flex justify-between items-end px-4">
+                <div>
+                    <h1 class="text-3xl font-black text-gray-800 tracking-tighter">Hai, <span class="text-aksen italic">Gistra!</span></h1>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Kamar B2 • Kost Digital</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="tenant_komplain.html" class="flex items-center gap-2 text-xs font-black text-gray-400 hover:text-aksen transition">
+                        LAPOR KERUSAKAN <i class='bx bx-wrench text-lg'></i>
+                    </a>
+                    <a href="tenant_riwayat.html" class="flex items-center gap-2 text-xs font-black text-gray-400 hover:text-aksen transition">
+                        RIWAYAT PEMBAYARAN <i class='bx bx-history text-lg'></i>
+                    </a>
+                    <a href="index.html" class="flex items-center gap-2 text-xs font-black text-gray-400 hover:text-aksen transition">
+                        LOGOUT <i class='bx bx-right-arrow-alt text-lg'></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                
+                <div class="md:col-span-12 stack-card rounded-[2.5rem] p-12 relative overflow-hidden group bg-green-50/50">
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
+                        <div class="space-y-4">
+                            <span class="bg-green-500 text-white text-[10px] font-black px-4 py-1 rounded-full uppercase tracking-widest shadow-lg shadow-green-500/20">Sudah Terbayar</span>
+                            <h2 class="text-7xl font-black text-green-600 tracking-tighter mt-4">LUNAS</h2>
+                            <p class="text-gray-400 text-xs font-bold uppercase tracking-widest">Tagihan Periode April 2026</p>
+                        </div>
+                        <div class="flex flex-col items-center gap-4 bg-white/60 p-8 rounded-[2rem] border border-green-100 shadow-sm">
+                            <i class='bx bxs-check-circle text-7xl text-green-500'></i>
+                            <div class="text-center">
+                                <p class="font-black text-gray-800 tracking-tight">Terima Kasih!</p>
+                                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Pembayaran Anda Berhasil</p>
+                            </div>
+                        </div>
+                    </div>
+                    <i class='bx bxs-badge-check absolute right-[-20px] bottom-[-20px] text-[15rem] text-green-500 opacity-[0.05] rotate-12'></i>
+                </div>
+
+                <div class="md:col-span-12 stack-card rounded-[3rem] p-8 text-center">
+                    <div class="max-w-md mx-auto space-y-4">
+                        <h4 class="text-xl font-black text-gray-800 italic">"Kenyamanan Anda adalah Prioritas Kami"</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">Status tagihan Anda akan diperbarui secara otomatis di sistem kami. Silakan hubungi admin jika ada kendala.</p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer class="mt-12 text-center">
+            <p class="text-[10px] font-black text-gray-300 uppercase tracking-[0.6em]">Digital Payment System • Palembang</p>
+        </footer>
+    </div>
+
+</body>
+</html>

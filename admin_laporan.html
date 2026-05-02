@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Kerusakan - Admin Kost</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            theme: { 
+                extend: { 
+                    colors: { 
+                        pearl: '#FDFCFD', 
+                        softPink: '#FCE4EC',
+                        pinkUtama: '#F8BBD0', 
+                        aksen: '#E91E63',
+                        abuTua: '#4A4A4A'
+                    }
+                } 
+            } 
+        }
+    </script>
+    <style>
+        .abstract-blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.4;
+            border-radius: 50%;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(248, 187, 208, 0.3);
+        }
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF2F5 100%);
+        }
+        @keyframes float-slow {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -20px) scale(1.1); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        .animate-abstract { animation: float-slow 15s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-pearl text-abuTua flex h-screen overflow-hidden font-sans relative">
+
+    <div class="abstract-blob animate-abstract bg-pinkUtama w-[500px] h-[500px] -top-20 -left-20"></div>
+    <div class="abstract-blob animate-abstract bg-softPink w-[400px] h-[400px] bottom-0 right-0" style="animation-delay: 2s;"></div>
+
+    <!-- Sidebar -->
+    <aside class="w-72 sidebar-gradient h-full border-r border-pinkUtama/30 flex flex-col justify-between relative z-10 hidden md:flex">
+        <div>
+            <div class="h-24 flex items-center px-10">
+                <h1 class="text-2xl font-black text-gray-800 flex items-center gap-3 tracking-tighter">
+                    <div class="p-2 bg-aksen rounded-xl shadow-lg shadow-aksen/20">
+                        <i class='bx bxs-city text-white'></i>
+                    </div>
+                    <span>Admin<span class="text-aksen">Kost.</span></span>
+                </h1>
+            </div>
+            
+            <nav class="p-6 space-y-2">
+                <a href="admin.html" class="flex items-center gap-4 px-5 py-4 text-gray-500 hover:text-aksen hover:bg-pinkUtama/10 rounded-2xl transition-all">
+                    <i class='bx bx-grid-alt text-xl'></i> Beranda
+                </a>
+                <a href="admin_penyewa.html" class="flex items-center gap-4 px-5 py-4 text-gray-500 hover:text-aksen hover:bg-pinkUtama/10 rounded-2xl transition-all">
+                    <i class='bx bx-user-circle text-xl'></i> Data Penyewa
+                </a>
+                <a href="admin_tagihan.html" class="flex items-center gap-4 px-5 py-4 text-gray-500 hover:text-aksen hover:bg-pinkUtama/10 rounded-2xl transition-all">
+                    <i class='bx bx-wallet text-xl'></i> Tagihan
+                </a>
+                <a href="admin_laporan.html" class="flex items-center gap-4 px-5 py-4 bg-white text-aksen rounded-2xl font-bold shadow-sm border border-pinkUtama/20 transition-all">
+                    <i class='bx bx-wrench text-xl'></i> Laporan Kerusakan
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-6">
+            <a href="index.html" class="flex items-center justify-center gap-2 px-4 py-3 bg-white text-red-500 border border-red-100 hover:bg-red-500 hover:text-white rounded-xl transition-all font-bold text-sm shadow-sm">
+                <i class='bx bx-log-out'></i> Keluar
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto relative z-10">
+        <header class="h-24 flex items-center justify-between px-10 sticky top-0 z-20 backdrop-blur-md bg-pearl/60 border-b border-pinkUtama/10">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">Laporan Kerusakan</h2>
+                <p class="text-xs text-gray-400 font-medium uppercase tracking-wider">Tindak lanjuti komplain tenant</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="bg-yellow-100 text-yellow-600 px-4 py-2 rounded-xl text-xs font-bold uppercase">
+                    3 Laporan Baru
+                </div>
+            </div>
+        </header>
+
+        <div class="p-10">
+            <div class="bg-white/50 backdrop-blur-md rounded-[2.5rem] border border-pinkUtama/20 shadow-sm overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-pinkUtama/10">
+                            <th class="p-6 text-xs font-bold uppercase tracking-widest text-gray-400">Penyewa / Lokasi</th>
+                            <th class="p-6 text-xs font-bold uppercase tracking-widest text-gray-400">Kategori</th>
+                            <th class="p-6 text-xs font-bold uppercase tracking-widest text-gray-400">Masalah</th>
+                            <th class="p-6 text-xs font-bold uppercase tracking-widest text-gray-400">Status</th>
+                            <th class="p-6 text-xs font-bold uppercase tracking-widest text-gray-400 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-pinkUtama/5">
+                        <!-- Report 1 -->
+                        <tr class="hover:bg-white/40 transition-all">
+                            <td class="p-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-pinkUtama rounded-2xl flex items-center justify-center text-white font-bold">G</div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">Gistra Risky F</p>
+                                        <p class="text-xs text-aksen font-bold uppercase">Kamar B2</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="p-6">
+                                <span class="px-3 py-1 bg-softPink text-aksen text-[10px] font-bold rounded-lg uppercase">AC</span>
+                            </td>
+                            <td class="p-6 max-w-xs">
+                                <p class="text-sm text-gray-600 truncate">AC tidak dingin dan mengeluarkan bunyi berisik sejak kemarin malam...</p>
+                            </td>
+                            <td class="p-6">
+                                <span class="px-3 py-1 bg-yellow-100 text-yellow-600 text-[10px] font-bold rounded-lg uppercase">Pending</span>
+                            </td>
+                            <td class="p-6">
+                                <div class="flex items-center justify-center gap-2">
+                                    <a href="admin_laporan_selesai.html" class="w-10 h-10 flex items-center justify-center bg-aksen text-white rounded-xl shadow-md shadow-aksen/20 hover:scale-110 transition-transform">
+                                        <i class='bx bx-check'></i>
+                                    </a>
+                                    <button class="w-10 h-10 flex items-center justify-center bg-white border border-gray-100 text-gray-400 rounded-xl hover:text-aksen transition-all">
+                                        <i class='bx bx-dots-vertical-rounded'></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- Report 2 -->
+                        <tr class="hover:bg-white/40 transition-all">
+                            <td class="p-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-gray-200 rounded-2xl flex items-center justify-center text-gray-500 font-bold">B</div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">Budi Santoso</p>
+                                        <p class="text-xs text-aksen font-bold uppercase">Kamar A1</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="p-6">
+                                <span class="px-3 py-1 bg-softPink text-aksen text-[10px] font-bold rounded-lg uppercase">Listrik</span>
+                            </td>
+                            <td class="p-6 max-w-xs">
+                                <p class="text-sm text-gray-600 truncate">Lampu kamar mandi sering berkedip dan saklar terasa panas saat disentuh...</p>
+                            </td>
+                            <td class="p-6">
+                                <span class="px-3 py-1 bg-yellow-100 text-yellow-600 text-[10px] font-bold rounded-lg uppercase">Pending</span>
+                            </td>
+                            <td class="p-6">
+                                <div class="flex items-center justify-center gap-2">
+                                    <button class="w-10 h-10 flex items-center justify-center bg-aksen text-white rounded-xl shadow-md shadow-aksen/20 hover:scale-110 transition-transform">
+                                        <i class='bx bx-check'></i>
+                                    </button>
+                                    <button class="w-10 h-10 flex items-center justify-center bg-white border border-gray-100 text-gray-400 rounded-xl hover:text-aksen transition-all">
+                                        <i class='bx bx-dots-vertical-rounded'></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <!-- Report 3 -->
+                        <tr class="hover:bg-white/40 transition-all">
+                            <td class="p-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-softPink rounded-2xl flex items-center justify-center text-aksen font-bold">S</div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">Siti Aminah</p>
+                                        <p class="text-xs text-aksen font-bold uppercase">Dapur Umum</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="p-6">
+                                <span class="px-3 py-1 bg-softPink text-aksen text-[10px] font-bold rounded-lg uppercase">Air</span>
+                            </td>
+                            <td class="p-6 max-w-xs">
+                                <p class="text-sm text-gray-600 truncate">Kran air di dapur umum bocor dan air tidak bisa dimatikan sepenuhnya...</p>
+                            </td>
+                            <td class="p-6">
+                                <span class="px-3 py-1 bg-green-100 text-green-600 text-[10px] font-bold rounded-lg uppercase">Selesai</span>
+                            </td>
+                            <td class="p-6 text-center text-xs font-bold text-gray-400 italic">
+                                Selesai hari ini
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

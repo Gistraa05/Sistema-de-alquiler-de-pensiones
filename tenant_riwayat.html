@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Pembayaran - Kost Digital</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            theme: { 
+                extend: { 
+                    colors: { 
+                        aksen: '#E91E63',
+                        softPink: '#FCE4EC',
+                        darkBerry: '#880E4F'
+                    }
+                } 
+            } 
+        }
+    </script>
+    <style>
+        body { background: #ffffff; overflow-x: hidden; }
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #fdfcfd 0%, #f8bbd0 100%);
+        }
+        .blob {
+            position: absolute;
+            width: 500px; height: 500px;
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.2) 0%, rgba(248, 187, 208, 0.2) 100%);
+            filter: blur(80px);
+            border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%;
+            animation: transform 15s ease-in-out infinite alternate;
+        }
+        @keyframes transform {
+            0% { border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%; transform: translate(0, 0) scale(1); }
+            100% { border-radius: 70% 30% 40% 60% / 60% 50% 40% 40%; transform: translate(10%, 10%) scale(1.1); }
+        }
+        .stack-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.05);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div class="liquid-bg">
+        <div class="blob top-[-100px] left-[-100px]"></div>
+        <div class="blob bottom-[-100px] right-[-100px]" style="animation-delay: -5s;"></div>
+    </div>
+
+    <div class="min-h-screen flex flex-col items-center p-6 md:p-12">
+        
+        <div class="w-full max-w-5xl space-y-10 mt-10">
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 px-4">
+                <div>
+                    <h1 class="text-4xl font-black text-gray-800 tracking-tighter">Riwayat <span class="text-aksen italic">Pembayaran</span></h1>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Laporan transaksi bulanan Anda</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="tenant_komplain.html" class="flex items-center gap-2 text-xs font-black text-gray-400 hover:text-aksen transition">
+                        LAPOR KERUSAKAN <i class='bx bx-wrench text-lg'></i>
+                    </a>
+                    <a href="tenant.html" class="flex items-center gap-2 text-xs font-black text-gray-400 hover:text-aksen transition">
+                        <i class='bx bx-left-arrow-alt text-lg'></i> BERANDA
+                    </a>
+                    <a href="index.html" class="flex items-center gap-2 text-xs font-black text-gray-400 hover:text-aksen transition">
+                        LOGOUT <i class='bx bx-right-arrow-alt text-lg'></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- History Table -->
+            <div class="stack-card rounded-[3rem] overflow-hidden border border-pinkUtama/20">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-pinkUtama/10 bg-white/40">
+                                <th class="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Periode</th>
+                                <th class="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Total Tagihan</th>
+                                <th class="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Metode</th>
+                                <th class="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Status</th>
+                                <th class="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-center tracking-[0.2em] text-gray-400">Unduh</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-pinkUtama/5">
+                            <!-- Data 1 -->
+                            <tr class="hover:bg-white transition-all">
+                                <td class="px-8 py-6">
+                                    <p class="font-black text-gray-800 tracking-tight">Maret 2026</p>
+                                    <p class="text-[10px] text-gray-400 font-bold">DIBAYAR 12 MAR 2026</p>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <p class="font-black text-gray-800 tracking-tight text-lg">Rp 1.200.000</p>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-[8px] font-black">MDR</div>
+                                        <span class="text-xs font-bold text-gray-600 uppercase">Transfer</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <span class="bg-green-100 text-green-600 text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Lunas</span>
+                                </td>
+                                <td class="px-8 py-6 text-center">
+                                    <a href="tenant_download_success.html" class="w-10 h-10 bg-softPink text-aksen rounded-2xl flex items-center justify-center shadow-lg shadow-aksen/5 hover:scale-110 transition mx-auto">
+                                        <i class='bx bxs-file-pdf text-xl'></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <!-- Data 2 -->
+                            <tr class="hover:bg-white transition-all">
+                                <td class="px-8 py-6">
+                                    <p class="font-black text-gray-800 tracking-tight">Februari 2026</p>
+                                    <p class="text-[10px] text-gray-400 font-bold">DIBAYAR 08 FEB 2026</p>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <p class="font-black text-gray-800 tracking-tight text-lg">Rp 1.200.000</p>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 bg-yellow-50 text-yellow-600 rounded-lg flex items-center justify-center text-lg"><i class='bx bxs-wallet'></i></div>
+                                        <span class="text-xs font-bold text-gray-600 uppercase">Dana</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <span class="bg-green-100 text-green-600 text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Lunas</span>
+                                </td>
+                                <td class="px-8 py-6 text-center">
+                                    <a href="tenant_download_success.html" class="w-10 h-10 bg-softPink text-aksen rounded-2xl flex items-center justify-center shadow-lg shadow-aksen/5 hover:scale-110 transition mx-auto">
+                                        <i class='bx bxs-file-pdf text-xl'></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <!-- Data 3 -->
+                            <tr class="hover:bg-white transition-all">
+                                <td class="px-8 py-6">
+                                    <p class="font-black text-gray-800 tracking-tight">Januari 2026</p>
+                                    <p class="text-[10px] text-gray-400 font-bold">DIBAYAR 10 JAN 2026</p>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <p class="font-black text-gray-800 tracking-tight text-lg">Rp 1.200.000</p>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-[8px] font-black">MDR</div>
+                                        <span class="text-xs font-bold text-gray-600 uppercase">Transfer</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <span class="bg-green-100 text-green-600 text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Lunas</span>
+                                </td>
+                                <td class="px-8 py-6 text-center">
+                                    <a href="tenant_download_success.html" class="w-10 h-10 bg-softPink text-aksen rounded-2xl flex items-center justify-center shadow-lg shadow-aksen/5 hover:scale-110 transition mx-auto">
+                                        <i class='bx bxs-file-pdf text-xl'></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <!-- Data 4 -->
+                            <tr class="hover:bg-white transition-all">
+                                <td class="px-8 py-6">
+                                    <p class="font-black text-gray-800 tracking-tight">Desember 2025</p>
+                                    <p class="text-[10px] text-gray-400 font-bold">DIBAYAR 15 DES 2025</p>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <p class="font-black text-gray-800 tracking-tight text-lg">Rp 1.200.000</p>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 bg-yellow-50 text-yellow-600 rounded-lg flex items-center justify-center text-lg"><i class='bx bxs-wallet'></i></div>
+                                        <span class="text-xs font-bold text-gray-600 uppercase">Dana</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <span class="bg-green-100 text-green-600 text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Lunas</span>
+                                </td>
+                                <td class="px-8 py-6 text-center">
+                                    <a href="tenant_download_success.html" class="w-10 h-10 bg-softPink text-aksen rounded-2xl flex items-center justify-center shadow-lg shadow-aksen/5 hover:scale-110 transition mx-auto">
+                                        <i class='bx bxs-file-pdf text-xl'></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <!-- Data 5 -->
+                            <tr class="hover:bg-white transition-all">
+                                <td class="px-8 py-6">
+                                    <p class="font-black text-gray-800 tracking-tight">November 2025</p>
+                                    <p class="text-[10px] text-gray-400 font-bold">DIBAYAR 05 NOV 2025</p>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <p class="font-black text-gray-800 tracking-tight text-lg">Rp 1.200.000</p>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-[8px] font-black">MDR</div>
+                                        <span class="text-xs font-bold text-gray-600 uppercase">Transfer</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-6">
+                                    <span class="bg-green-100 text-green-600 text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Lunas</span>
+                                </td>
+                                <td class="px-8 py-6 text-center">
+                                    <a href="tenant_download_success.html" class="w-10 h-10 bg-softPink text-aksen rounded-2xl flex items-center justify-center shadow-lg shadow-aksen/5 hover:scale-110 transition mx-auto">
+                                        <i class='bx bxs-file-pdf text-xl'></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="stack-card rounded-[2.5rem] p-8 text-center">
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Total Terbayar</p>
+                    <h5 class="text-2xl font-black text-gray-800 tracking-tighter">Rp 6.000.000</h5>
+                </div>
+                <div class="stack-card rounded-[2.5rem] p-8 text-center border-2 border-aksen/10">
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">Jumlah Transaksi</p>
+                    <h5 class="text-2xl font-black text-gray-800 tracking-tighter">5 Bulan</h5>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="mt-20 mb-10 text-center">
+            <p class="text-[10px] font-black text-gray-300 uppercase tracking-[0.6em]">Digital Payment System • Kost Digital</p>
+        </footer>
+    </div>
+
+</body>
+</html>

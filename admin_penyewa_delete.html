@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hapus Penyewa - Admin Kost</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            theme: { 
+                extend: { 
+                    colors: { 
+                        pearl: '#FDFCFD', 
+                        softPink: '#FCE4EC',
+                        pinkUtama: '#F8BBD0', 
+                        aksen: '#E91E63',
+                        abuTua: '#4A4A4A'
+                    }
+                } 
+            } 
+        }
+    </script>
+    <style>
+        .abstract-blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.4;
+            border-radius: 50%;
+        }
+
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF2F5 100%);
+        }
+
+        @keyframes modal-pop {
+            0% { transform: scale(0.9) opacity(0); }
+            100% { transform: scale(1) opacity(1); }
+        }
+        .animate-modal { animation: modal-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    </style>
+</head>
+<body class="bg-pearl text-abuTua flex h-screen overflow-hidden font-sans relative">
+
+    <!-- ACTUAL DASHBOARD BACKGROUND -->
+    <div class="flex h-full w-full absolute inset-0 blur-[2px] opacity-60 pointer-events-none">
+        <aside class="w-72 sidebar-gradient h-full border-r border-pinkUtama/30 flex flex-col justify-between hidden md:flex">
+            <div>
+                <div class="h-24 flex items-center px-10"><h1 class="text-2xl font-black text-gray-800">Admin<span class="text-aksen">Kost.</span></h1></div>
+                <nav class="p-6 space-y-2">
+                    <div class="flex items-center gap-4 px-5 py-4 text-gray-500 rounded-2xl"><i class='bx bx-grid-alt'></i> Beranda</div>
+                    <div class="flex items-center gap-4 px-5 py-4 bg-white text-aksen rounded-2xl font-bold shadow-sm border border-pinkUtama/20"><i class='bx bx-user-circle'></i> Data Penyewa</div>
+                    <div class="flex items-center gap-4 px-5 py-4 text-gray-500 rounded-2xl"><i class='bx bx-wallet'></i> Tagihan</div>
+                </nav>
+            </div>
+        </aside>
+        <main class="flex-1 h-full overflow-hidden">
+            <header class="h-24 flex items-center justify-between px-10 border-b border-pinkUtama/10">
+                <h2 class="text-2xl font-bold text-gray-800">Data Penyewa</h2>
+            </header>
+            <div class="p-10">
+                <div class="bg-white/50 h-96 rounded-[2.5rem] border border-pinkUtama/20"></div>
+            </div>
+        </main>
+    </div>
+
+    <div class="abstract-blob animate-abstract bg-pinkUtama w-[500px] h-[500px] -top-20 -left-20"></div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-gray-900/20 backdrop-blur-[4px]">
+        <div class="bg-white rounded-[2.5rem] p-10 max-w-sm w-full shadow-2xl border border-pinkUtama/30 animate-modal text-center relative">
+            <div class="w-20 h-20 bg-red-50 text-red-500 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+                <i class='bx bx-trash animate-pulse'></i>
+            </div>
+            
+            <h3 class="text-xl font-black text-gray-800 mb-2 tracking-tight">Hapus Penyewa?</h3>
+            <p class="text-gray-500 text-sm mb-8 leading-relaxed">Apakah Anda yakin ingin menghapus penyewa ini? Tindakan ini tidak dapat dibatalkan.</p>
+
+            <div class="space-y-3">
+                <a href="admin_penyewa.html" class="block w-full bg-red-500 text-white py-4 rounded-2xl font-bold shadow-lg shadow-red-200 hover:bg-red-600 transition-all">
+                    Ya, Hapus Sekarang
+                </a>
+                <a href="admin_penyewa.html" class="block w-full bg-gray-50 text-gray-500 py-4 rounded-2xl font-bold hover:bg-gray-100 transition-all">
+                    Batalkan
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

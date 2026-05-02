@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komplain & Perbaikan - Kost Digital</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            theme: { 
+                extend: { 
+                    colors: { 
+                        aksen: '#E91E63',
+                        softPink: '#FCE4EC',
+                        darkBerry: '#880E4F'
+                    }
+                } 
+            } 
+        }
+    </script>
+    <style>
+        body { background: #ffffff; overflow-x: hidden; }
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #fdfcfd 0%, #f8bbd0 100%);
+        }
+        .blob {
+            position: absolute;
+            width: 500px; height: 500px;
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.2) 0%, rgba(248, 187, 208, 0.2) 100%);
+            filter: blur(80px);
+            border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%;
+            animation: transform 15s ease-in-out infinite alternate;
+        }
+        @keyframes transform {
+            0% { border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%; transform: translate(0, 0) scale(1); }
+            100% { border-radius: 70% 30% 40% 60% / 60% 50% 40% 40%; transform: translate(10%, 10%) scale(1.1); }
+        }
+        .stack-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.05);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div class="liquid-bg">
+        <div class="blob top-[-100px] left-[-100px]"></div>
+        <div class="blob bottom-[-100px] right-[-100px]" style="animation-delay: -5s;"></div>
+    </div>
+
+    <div class="min-h-screen flex flex-col items-center justify-center p-6">
+        
+        <div class="w-full max-w-5xl space-y-6">
+            
+            <div class="flex justify-between items-end px-4">
+                <div>
+                    <h1 class="text-3xl font-black text-gray-800 tracking-tighter">Lapor <span class="text-aksen italic">Kerusakan</span></h1>
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">Layanan perbaikan cepat Kost Digital</p>
+                </div>
+                <a href="tenant.html" class="flex items-center gap-2 text-xs font-black text-gray-400 hover:text-aksen transition">
+                    <i class='bx bx-left-arrow-alt text-lg'></i> BERANDA
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left: Complaint Form -->
+                <div class="md:col-span-8 stack-card rounded-[2.5rem] p-8 md:p-10 border border-pinkUtama/20 relative overflow-hidden h-full">
+                    <form action="tenant.html" class="space-y-6 relative z-10">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-2">Kategori</label>
+                                <div class="relative">
+                                    <i class='bx bx-category absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-lg'></i>
+                                    <input type="text" required placeholder="Contoh: AC, Listrik..." 
+                                        class="w-full h-14 pl-14 pr-6 bg-white/50 border border-pinkUtama/20 rounded-[1.2rem] focus:border-aksen outline-none transition-all font-bold text-gray-700">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-2">Lokasi</label>
+                                <div class="relative">
+                                    <i class='bx bx-map absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-lg'></i>
+                                    <input type="text" required placeholder="Contoh: Kamar B2, Dapur..." 
+                                        class="w-full h-14 pl-14 pr-6 bg-white/50 border border-pinkUtama/20 rounded-[1.2rem] focus:border-aksen outline-none transition-all font-bold text-gray-700">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-2">Deskripsi Masalah</label>
+                            <textarea required placeholder="Jelaskan detail kerusakan yang dialami..." 
+                                class="w-full min-h-[100px] p-5 bg-white/50 border border-pinkUtama/20 rounded-[1.5rem] focus:border-aksen outline-none transition-all font-medium text-gray-700 resize-none text-sm"></textarea>
+                        </div>
+
+                        <a href="tenant_komplain_sukses.html" class="w-full bg-aksen text-white h-16 rounded-[1.2rem] font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-aksen/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center cursor-pointer">
+                            KIRIM LAPORAN SEKARANG
+                        </a>
+                    </form>
+                    <i class='bx bx-wrench absolute right-[-30px] top-[-30px] text-[10rem] text-aksen opacity-[0.02] rotate-12'></i>
+                </div>
+
+                <!-- Right: Info Cards -->
+                <div class="md:col-span-4 space-y-4">
+                    <div class="stack-card rounded-[2rem] p-6 flex items-center gap-4 border border-pinkUtama/10">
+                        <div class="w-12 h-12 bg-softPink text-aksen rounded-2xl flex items-center justify-center text-xl shadow-lg shadow-aksen/5">
+                            <i class='bx bx-time-five'></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none">Respon</p>
+                            <p class="text-sm font-bold text-gray-800">1x24 Jam</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stack-card rounded-[2rem] p-6 flex items-center gap-4 border border-pinkUtama/10">
+                        <div class="w-12 h-12 bg-green-50 text-green-500 rounded-2xl flex items-center justify-center text-xl shadow-lg shadow-green-500/5">
+                            <i class='bx bxl-whatsapp'></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none">Bantuan</p>
+                            <p class="text-sm font-bold text-gray-800">WA Admin</p>
+                        </div>
+                    </div>
+
+                    <div class="stack-card rounded-[2.5rem] p-8 text-center bg-aksen/5 border border-aksen/10">
+                        <i class='bx bx-info-circle text-3xl text-aksen/40 mb-2'></i>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest leading-relaxed">Pastikan deskripsi jelas agar perbaikan lebih cepat dilakukan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="pt-2 text-center">
+                <p class="text-[9px] font-black text-gray-300 uppercase tracking-[0.6em]">Maintenance System • Kost Digital</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
